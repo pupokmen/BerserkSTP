@@ -1,0 +1,453 @@
+﻿<Window x:Class="Berserk_STP.MVVM.Views.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:UserControls="clr-namespace:Berserk_STP.MVVM.Views"
+        xmlns:ViewModels="clr-namespace:Berserk_STP.MVVM.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance ViewModels:MainViewModel}"
+        Background="#36393F"
+        ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterScreen"
+        Title="CCG Berserk STP" Height="750" Width="1420">
+
+    <Window.Resources>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="{TemplateBinding Background}">
+                            <ContentPresenter/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition MinWidth="180" Width="*"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" Grid.Column="1"
+                    Grid.RowSpan="3" Grid.ColumnSpan="2">
+            
+            <TabItem x:Name="CardTab" Header="База карт"
+                     MouseLeftButtonUp="CardTab_MouseLeftButtonDown">
+
+                <ListBox x:Name="LibraryList" ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                         ItemsSource="{Binding LibraryVM.LibraryView}"
+                         SelectedItem="{Binding LibraryVM.SelectedCard}">
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <UserControls:Card/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+            </TabItem>
+
+            <TabItem x:Name="CollectionTab" Header="Коллекции"
+                     MouseLeftButtonUp="CollectionTab_MouseLeftButtonDown">
+
+                <ListBox x:Name="CollectionsList" ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                         ItemsSource="{Binding CollectionsView}"
+                         SelectedItem="{Binding SelectedCollection}">
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <UserControls:Collection/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+            </TabItem>
+
+            <TabItem x:Name="InstancesTab" Header="{Binding SelectedCollection.Name}"
+                     MouseLeftButtonUp="InstancesTab_MouseLeftButtonDown">
+
+                <ListBox x:Name="SelectedCollectionList" ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                         ItemsSource="{Binding SelectedCollection.CollectionView}"
+                         SelectedItem="{Binding SelectedCollection.SelectedCardInstance}">
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <UserControls:CardInstance/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+
+            <TabItem x:Name="StatesTab" Header="Редактирование">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Vertical" Margin="15 0 0 0">
+
+                        <TextBox Text="{Binding SelectedState.Name}"/>
+
+                        <Button Margin="0 5 0 5"
+                                Command="{Binding AddStateCommand}"
+                                Background="LightGray">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <ContentPresenter />
+                                </ControlTemplate>
+                            </Button.Template>
+                            <TextBox Text="Добавить состояние"
+                                     Foreground="Black"
+                                     IsEnabled="False">
+                            </TextBox>
+                        </Button>
+                        <Button
+                                Command="{Binding DeleteStateCommand}"
+                                Background="LightGray">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <ContentPresenter />
+                                </ControlTemplate>
+                            </Button.Template>
+                            <TextBox Text="Удалить состояние"
+                                     Foreground="Black"
+                                     IsEnabled="False">
+                            </TextBox>
+                        </Button>
+
+                    </StackPanel>
+
+                    <ListView Grid.Column="1"
+                              ItemsSource="{Binding StatesView}" SelectedItem="{Binding SelectedState}">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="ID"
+                                                DisplayMemberBinding="{Binding Id}"/>
+                                <GridViewColumn Header="Название"
+                                                DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="Количество экземпляров"
+                                                DisplayMemberBinding="{Binding Cardinstances.Count}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+
+                    <StackPanel Grid.Row="1" Orientation="Vertical" Margin="15 0 0 0">
+
+                        <TextBox Text="{Binding SelectedFace.Name}"/>
+                        
+                        <Button Margin="0 5 0 5"
+                                Command="{Binding AddFaceCommand}"
+                                Background="LightGray">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <ContentPresenter />
+                                </ControlTemplate>
+                            </Button.Template>
+                            <TextBox Text="Добавить вариант"
+                                     Foreground="Black"
+                                     IsEnabled="False">
+                            </TextBox>
+                        </Button>
+                        <Button
+                                Command="{Binding DeleteFaceCommand}"
+                                Background="LightGray">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <ContentPresenter />
+                                </ControlTemplate>
+                            </Button.Template>
+                            <TextBox Text="Удалить вариант"
+                                     Foreground="Black"
+                                     IsEnabled="False">
+                            </TextBox>
+                        </Button>
+
+                    </StackPanel>
+
+                    <ListView Grid.Row="1" Grid.Column="1"
+                              ItemsSource="{Binding FacesView}" SelectedItem="{Binding SelectedFace}">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="ID"
+                                                DisplayMemberBinding="{Binding Id}"/>
+                                <GridViewColumn Header="Название"
+                                                DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="Количество экземпляров"
+                                                DisplayMemberBinding="{Binding Cardinstances.Count}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+                
+                
+              
+
+            </TabItem>
+
+        </TabControl>
+
+        <Label Content="Admin" FontSize="20" 
+               Visibility="Collapsed"
+               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <StackPanel x:Name="База_карт" Grid.Row="1"
+                    VerticalAlignment="Stretch">
+
+            <TextBox x:Name="CardsSearch" Text="{Binding LibraryVM.Search, UpdateSourceTrigger=PropertyChanged}" Tag="Поиск..." Margin="10 0 15 0"/>
+
+            <StackPanel x:Name="Stack1" Margin="15 0 0 0">
+
+                <Label Content="Сортировать по"/>
+                <RadioButton Command="{Binding LibraryVM.SortCommand}" IsChecked="{Binding LibraryVM.Rad1}"
+                             GroupName="Sort1" Content="По возрастанию"/>
+                <RadioButton Command="{Binding LibraryVM.SortCommand}" IsChecked="{Binding LibraryVM.Rad2}" 
+                             GroupName="Sort1" Content="По убыванию"/>
+                <RadioButton Command="{Binding LibraryVM.SortCommand}" IsChecked="{Binding LibraryVM.Rad3}" 
+                             GroupName="Sort1" Content="По алфавиту"/>
+
+                <Label Content="Сет"/>
+                <RadioButton Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Set1" Content="Война стихий"/>
+                <RadioButton IsChecked="{Binding LibraryVM.Rad8}" Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Set1" Content="Нашествие тьмы"/>
+                <RadioButton IsChecked="{Binding LibraryVM.Rad9}" Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Set1" Content="Семена Раздора"/>
+                <RadioButton IsChecked="{Binding LibraryVM.Rad10}" Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Set1" Content="Древние Боги"/>
+
+                <Label Content="Редкость"/>
+                <RadioButton IsChecked="{Binding LibraryVM.Rad4}" Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Rarity1" Content="Обычная"/>
+                <RadioButton IsChecked="{Binding LibraryVM.Rad5}" Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Rarity1" Content="Необычная"/>
+                <RadioButton IsChecked="{Binding LibraryVM.Rad6}" Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Rarity1" Content="Редкая"/>
+                <RadioButton IsChecked="{Binding LibraryVM.Rad7}" Command="{Binding LibraryVM.FilterCommand}"
+                             GroupName="Rarity1" Content="Ультраредкая"/>
+
+            </StackPanel>
+
+            <Button x:Name="LibraryButton" Margin="10 10 45 10" Width="120" HorizontalAlignment="Left"
+                    Command="{Binding LibraryVM.ResetFiltersCommand}"
+                    Click="LibraryButton_Click"
+                    Background="LightGray">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Button.Template>
+                <TextBox Text="Сбросить фильтры"
+                         Foreground="Black"
+                         IsEnabled="False">
+                </TextBox>
+            </Button>
+
+        </StackPanel>
+
+        <StackPanel x:Name="Коллекция" Grid.Row="1"
+                    VerticalAlignment="Stretch"
+                    Visibility="Collapsed">
+
+            <TextBox x:Name="CollectionsSearch" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Tag="Поиск..." Margin="10 0 15 0"/>
+
+            <StackPanel x:Name="Stack2" Margin="15 0 0 0">
+
+                <Label Content="Сортировать по"/>
+                <RadioButton Command="{Binding SortCommand}" IsChecked="{Binding Rad1}" GroupName="Sort2" Content="По возрастанию"/>
+                <RadioButton Command="{Binding SortCommand}" IsChecked="{Binding Rad2}" GroupName="Sort2" Content="По убыванию"/>
+                <RadioButton Command="{Binding SortCommand}" IsChecked="{Binding Rad3}" GroupName="Sort2" Content="По алфавиту"/>
+
+                <Button x:Name="CollectionButton" Margin="10 10 45 10" Width="120" HorizontalAlignment="Left"
+                        Command="{Binding ResetFiltersCommand}"
+                        Click="CollectionButton_Click"
+                        Background="LightGray">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter />
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBox Text="Сбросить фильтры"
+                             Foreground="Black"
+                             IsEnabled="False">
+                    </TextBox>
+                </Button>
+
+                <Label Content="Название коллекции"/>
+                <TextBox Tag="название коллекции" Margin="10 0 45 0"
+                         Text="{Binding SelectedCollection.Name}"/>
+                
+                <Label Content="Тип коллекции"/>
+                <TextBox Tag="тип коллекции" Margin="10 0 45 0"
+                         Text="{Binding SelectedCollection.CollectionType}"/>
+                
+                <Label Content="Управление коллекциями"/>
+
+                <Button Margin="10 0 45 10"
+                        Command="{Binding AddCollectionCommand}"
+                        Background="LightGray">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter />
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBox Text="Добавить коллекцию"
+                             Foreground="Black"
+                             IsEnabled="False">
+                    </TextBox>
+                </Button>
+
+                <Button Margin="10 0 45 10"
+                        Command="{Binding DeleteCollectionCommand}"
+                        Background="LightGray">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter />
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBox Text="Удалить коллекцию"
+                             Foreground="Black"
+                             IsEnabled="False">
+                    </TextBox>
+                </Button>
+            </StackPanel>
+
+        </StackPanel>
+
+        <StackPanel x:Name="Сущности" Grid.Row="1"
+            VerticalAlignment="Stretch"
+            Visibility="Collapsed">
+
+            <TextBox x:Name="InstancesSearch" Text="{Binding SelectedCollection.Search, UpdateSourceTrigger=PropertyChanged}" Tag="Поиск..." Margin="10 0 15 0"/>
+
+            <StackPanel x:Name="Stack3" Margin="15 0 0 0">
+
+                <Label Content="Сортировать по"/>
+                <RadioButton Command="{Binding SelectedCollection.SortCommand}" IsChecked="{Binding SelectedCollection.Rad1}" 
+                             GroupName="Sort3" Content="По возрастанию"/>
+                <RadioButton Command="{Binding SelectedCollection.SortCommand}" IsChecked="{Binding SelectedCollection.Rad2}" 
+                             GroupName="Sort3" Content="По убыванию"/>
+                <RadioButton Command="{Binding SelectedCollection.SortCommand}" IsChecked="{Binding SelectedCollection.Rad3}" 
+                             GroupName="Sort3" Content="По алфавиту"/>
+
+                <Label Content="Редкость"/>
+                <RadioButton IsChecked="{Binding SelectedCollection.Rad4}" Command="{Binding SelectedCollection.FilterCommand}"
+                             GroupName="Rarity2" Content="Обычная"/>
+                <RadioButton IsChecked="{Binding SelectedCollection.Rad5}" Command="{Binding SelectedCollection.FilterCommand}"
+                             GroupName="Rarity2" Content="Необычная"/>
+                <RadioButton IsChecked="{Binding SelectedCollection.Rad6}" Command="{Binding SelectedCollection.FilterCommand}"
+                             GroupName="Rarity2" Content="Редкая"/>
+                <RadioButton IsChecked="{Binding SelectedCollection.Rad7}" Command="{Binding SelectedCollection.FilterCommand}"
+                             GroupName="Rarity2" Content="Ультраредкая"/>
+
+                <Button x:Name="InstanceButton" Margin="10 10 45 10" Width="120" HorizontalAlignment="Left"
+                        Click="InstanceButton_Click"
+                        Command="{Binding SelectedCollection.ResetFiltersCommand}"
+                        Background="LightGray">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter />
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBox Text="Сбросить фильтры"
+                             Foreground="Black"
+                             IsEnabled="False">
+                    </TextBox>
+                </Button>
+                <Label Content="Управление картами"/>
+
+                <Button Margin="10 0 45 10"
+                        Command="{Binding AddCardCommand}"
+                        Background="LightGray">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter/>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBox Text="Добавить карту"
+                             Foreground="Black"
+                             IsEnabled="False">
+                    </TextBox>
+                </Button>
+
+                <Button Margin="10 0 45 10"
+                        Command="{Binding DeleteCardCommand}"
+                        Background="LightGray">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter/>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBox Text="Удалить карту"
+                             Foreground="Black"
+                             IsEnabled="False">
+                    </TextBox>
+                </Button>
+            </StackPanel>
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Margin="10 0 0 0"
+                       FontSize="16" Content="Состояние карты"/>
+
+                <ComboBox Grid.Row="0" Grid.Column="1" FontSize="16"
+                          ItemsSource="{Binding States}"
+                          SelectedItem="{Binding SelectedCollection.SelectedCardInstance.IdStateNavigation}"
+                          DisplayMemberPath="Name">
+                </ComboBox>
+
+                <Label Grid.Row="2" Grid.Column="0" Margin="10 0 0 0"
+                       FontSize="16" Content="Вариант карты"/>
+
+                <ComboBox Grid.Row="2" Grid.Column="1" FontSize="16"
+                          ItemsSource="{Binding Faces}"
+                          SelectedItem="{Binding SelectedCollection.SelectedCardInstance.IdFaceNavigation}"
+                          DisplayMemberPath="Name">
+                </ComboBox>
+
+                <Label Grid.Row="4" Grid.Column="0" Margin="10 0 0 0"
+                       FontSize="16" Content="Кол-во экземпляров"/>
+
+                <TextBox Grid.Row="4" Grid.Column="1"
+                         FontSize="16"
+                         Text="{Binding SelectedCollection.SelectedCardInstance.Count}"/>
+
+            </Grid>
+
+        </StackPanel>
+    </Grid>
+</Window>

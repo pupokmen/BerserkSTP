@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="Berserk_STP.MVVM.Views.Card"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Berserk_STP.MVVM.Views"
+             xmlns:ViewModels="clr-namespace:Berserk_STP.MVVM.ViewModels"
+             xmlns:Models="clr-namespace:Berserk_STP.ScaffoldModels"
+             xmlns:Converters="clr-namespace:Berserk_STP.Data.Converters"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Models:State}">
+
+    <Rectangle RadiusX="22" RadiusY="22"
+               Width="212.57" Height="300">
+        <Rectangle.Fill>
+            <ImageBrush ImageSource="{Binding CroppedBitmap}"/>
+        </Rectangle.Fill>
+    </Rectangle>
+
+</UserControl>
